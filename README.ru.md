@@ -1,21 +1,30 @@
 # Spore Exclusive Click Fix
 
-[Скачать свежую версию](https://github.com/Ruslik31/SporeExclusiveClickFix/releases/latest) · [English](README.md)
+[**Скачать .sporemod**](https://github.com/Ruslik31/SporeExclusiveClickFix/releases/latest/download/SporeExclusiveClickFix.sporemod) · [Все версии](https://github.com/Ruslik31/SporeExclusiveClickFix/releases) · [English](README.md)
 
-Исправляет смещение кликов и подсветки кнопок после Alt+Tab в Spore: Galactic Adventures. Мод пересчитывает координаты мыши после восстановления полного экрана. Штатный полноэкранный режим, разрешение и частота не меняются.
+Исправляет баг в **Spore: Космические приключения**, из-за которого после **Alt+Tab** кнопка подсвечивается и срабатывает в стороне от курсора. При возврате в игру мод пересчитывает координаты мыши. Штатный полноэкранный режим, разрешение и частота обновления сохраняются.
 
 ## Установка
 
-1. Закройте Spore. Нужны **Spore: Galactic Adventures** и [Spore ModAPI Launcher Kit](https://launcherkit.sporecommunity.com/).
-2. Скачайте `SporeExclusiveClickFix-v2.0.zip` из Releases. Поместите `SporeExclusiveClickFix.dll` из архива в папку `mLibs` лаунчера. Если старая DLL уже есть, замените её.
-3. Запустите игру через ModAPI Launcher. После возврата в игру исправление срабатывает автоматически. Если клики всё ещё смещены, откройте консоль (**Ctrl+Shift+C**) и введите `fixmouse`.
+1. Закройте Spore и скачайте [SporeExclusiveClickFix.sporemod](https://github.com/Ruslik31/SporeExclusiveClickFix/releases/latest/download/SporeExclusiveClickFix.sporemod).
+2. Откройте **Spore ModAPI Easy Installer** из [Launcher Kit](https://launcherkit.sporecommunity.com/) и выберите скачанный файл. Распаковывать его не нужно.
+3. Запустите «Космические приключения» через **Spore ModAPI Launcher**. Оставьте включённым полноэкранный режим.
 
-Для удаления закройте игру и уберите из `mLibs` только DLL этого мода.
+Мод срабатывает автоматически. Для проверки проведите стрелкой по краю кнопки, переключитесь на рабочий стол через **Alt+Tab** и вернитесь в игру. Подождите пару секунд и снова проверьте тот же край.
+
+Если клик всё ещё смещён, нажмите **Ctrl+Shift+C**, введите `fixmouse` и нажмите Enter. В [сообщении об ошибке](https://github.com/Ruslik31/SporeExclusiveClickFix/issues) укажите версию игры, разрешение и строки с `ExclusiveClickFix` из `SporebinEP1\spore_log.txt`.
+
+<details>
+<summary>Ручная установка и удаление</summary>
+
+Достаточно одного способа установки. Если устанавливаете вручную, закройте игру и извлеките из [ZIP-архива релиза](https://github.com/Ruslik31/SporeExclusiveClickFix/releases/latest) только `SporeExclusiveClickFix.dll` в папку `mLibs` лаунчера. Если старая версия уже есть, замените её.
+
+Чтобы удалить мод, закройте игру и воспользуйтесь **Spore ModAPI Easy Uninstaller**. При ручной установке удалите только `SporeExclusiveClickFix.dll` из `mLibs`.
+
+</details>
 
 ## Совместимость
 
-Проверено на Windows в Steam-версии Galactic Adventures (3.1.0.22). Другие сборки в игре не проверялись. ReShade не нужен. Исправление работает только в штатном полноэкранном режиме.
+Нужны Windows, дополнение Galactic Adventures, Spore ModAPI 2.5.588 или новее и штатный полноэкранный режим Direct3D 9. Проверено в Steam-версии 3.1.0.22 при 1920×1080. В других изданиях мод пока не проверяли. ReShade не требуется.
 
-## Сборка и тесты
-
-В x86 Native Tools Command Prompt for VS 2022 из папки `src` запустите `build.cmd test`, чтобы проверить мод без игры. Для сборки DLL укажите в `SPORE_SDK` путь к собранному [Spore ModAPI SDK v2.5.588](https://github.com/Spore-Community/Spore-ModAPI/tree/v2.5.588), а в `SPORE_KIT` путь к Launcher Kit. Затем запустите `build.cmd`. Скрипт не устанавливает DLL.
+[Сборка и тесты](https://github.com/Ruslik31/SporeExclusiveClickFix/blob/main/BUILD.md) · [GPL-3.0](LICENSE) · [Сторонние библиотеки](THIRD-PARTY-NOTICES.txt)

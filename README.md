@@ -1,21 +1,30 @@
 # Spore Exclusive Click Fix
 
-[Download the latest release](https://github.com/Ruslik31/SporeExclusiveClickFix/releases/latest) · [Читать по-русски](README.ru.md)
+[**Download .sporemod**](https://github.com/Ruslik31/SporeExclusiveClickFix/releases/latest/download/SporeExclusiveClickFix.sporemod) · [Releases](https://github.com/Ruslik31/SporeExclusiveClickFix/releases) · [По-русски](README.ru.md)
 
-Fixes offset mouse clicks and hover highlights after Alt+Tab in Spore: Galactic Adventures. It recalculates the game's mouse coordinates after fullscreen is restored. It keeps native fullscreen and does not change your resolution or refresh rate.
+Fixes a bug in **Spore: Galactic Adventures** where buttons highlight or register clicks away from the cursor after **Alt+Tab**. The mod recalculates mouse coordinates when the game returns to native fullscreen. Your resolution and refresh rate stay the same.
 
 ## Install
 
-1. Close Spore. You need **Spore: Galactic Adventures** and the [Spore ModAPI Launcher Kit](https://launcherkit.sporecommunity.com/).
-2. Download `SporeExclusiveClickFix-v2.0.zip` from Releases and extract `SporeExclusiveClickFix.dll` into the launcher's `mLibs` folder. Replace the old DLL if present.
-3. Start the game with the ModAPI Launcher. The fix runs automatically when you return to the game. If clicks are still offset, open the console with **Ctrl+Shift+C** and enter `fixmouse`.
+1. Close Spore and download [SporeExclusiveClickFix.sporemod](https://github.com/Ruslik31/SporeExclusiveClickFix/releases/latest/download/SporeExclusiveClickFix.sporemod).
+2. Open **Spore ModAPI Easy Installer** from the [Launcher Kit](https://launcherkit.sporecommunity.com/) and select the file as downloaded.
+3. Start Galactic Adventures with **Spore ModAPI Launcher** and keep fullscreen enabled.
 
-To uninstall, close the game and remove only this mod's DLL from `mLibs`.
+The fix runs automatically. To check it, move the cursor across the edge of a button, switch away with **Alt+Tab**, return and try the same edge again. Allow about two seconds for the display to settle.
+
+If clicks still miss, press **Ctrl+Shift+C**, type `fixmouse` and press Enter. To [report a problem](https://github.com/Ruslik31/SporeExclusiveClickFix/issues), include your game version, resolution and the `ExclusiveClickFix` lines from `SporebinEP1\spore_log.txt`.
+
+<details>
+<summary>Manual installation and removal</summary>
+
+Use one installation method. For a manual install, close Spore and extract only `SporeExclusiveClickFix.dll` from the [release ZIP](https://github.com/Ruslik31/SporeExclusiveClickFix/releases/latest) into the Launcher Kit’s `mLibs` folder. Replace the previous copy if present.
+
+To uninstall, close Spore and use **Spore ModAPI Easy Uninstaller**. For a manual install, remove only `SporeExclusiveClickFix.dll` from `mLibs`.
+
+</details>
 
 ## Compatibility
 
-Tested on Windows with the Steam build of Galactic Adventures (3.1.0.22). Other builds have not been tested in-game. ReShade is not required. The fix only runs in native fullscreen.
+Requires Windows, Galactic Adventures, Spore ModAPI 2.5.588 or later and native Direct3D 9 fullscreen. Tested in-game on Steam 3.1.0.22 at 1920×1080. Other editions remain untested. ReShade is optional.
 
-## Build and test
-
-Use an x86 Native Tools command prompt for Visual Studio 2022. From `src`, run `build.cmd test` to run the Windows tests without the game. To compile the DLL, set `SPORE_SDK` to a built checkout of the [Spore ModAPI SDK v2.5.588](https://github.com/Spore-Community/Spore-ModAPI/tree/v2.5.588), set `SPORE_KIT` to the Launcher Kit directory, then run `build.cmd`. The script does not install the DLL.
+[Build and test](https://github.com/Ruslik31/SporeExclusiveClickFix/blob/main/BUILD.md) · [GPL-3.0](LICENSE) · [Third-party notices](THIRD-PARTY-NOTICES.txt)

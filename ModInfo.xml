@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<mod displayName="Spore Exclusive Click Fix"
+     unique="SporeExclusiveClickFix"
+     version="2.0.0"
+     description="Realigns mouse clicks and button highlights after Alt+Tab in native fullscreen."
+     installerSystemVersion="1.0.1.3"
+     dllsBuild="2.5.588">
+    <prerequisite>SporeExclusiveClickFix.dll</prerequisite>
+</mod>
